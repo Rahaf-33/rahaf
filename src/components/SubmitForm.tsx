@@ -42,6 +42,16 @@ export function SubmitForm({ initialTrack }: { initialTrack?: TrackId }) {
   const [phase, setPhase] = useState<Phase>({ kind: "idle" });
   const formRef = useRef<HTMLFormElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
+  const doneRef = useRef<HTMLHeadingElement>(null);
+  const errorRef = useRef<HTMLDivElement>(null);
+
+  // نقل التركيز إلى رسالة النجاح أو الخطأ ليعلنها قارئ الشاشة وتظهر للمستخدمة
+  useEffect(() => {
+    if (phase.kind === "done") doneRef.current?.focus();
+  }, [phase.kind]);
+  useEffect(() => {
+    if (error) errorRef.current?.scrollIntoView({ block: "center", behavior: "smooth" });
+  }, [error]);
 
   useEffect(() => {
     try {
@@ -161,9 +171,9 @@ export function SubmitForm({ initialTrack }: { initialTrack?: TrackId }) {
     return (
       <div className="card animate-rise px-6 py-12 text-center sm:px-10">
         <div className="mx-auto mb-5 flex h-16 w-16 items-center justify-center rounded-full bg-sage-100 animate-glow">
-          <CheckCircle2 className="h-8 w-8 text-sage-600" />
+          <CheckCircle2 className="h-8 w-8 text-sage-600" aria-hidden />
         </div>
-        <h2 className="font-display text-2xl font-extrabold">وصلت بصمتك، شكرًا لكِ 🌿</h2>
+        <h2 ref={doneRef} tabIndex={-1} className="font-display text-2xl font-extrabold focus:outline-none">وصلت بصمتك، شكرًا لكِ</h2>
         <p className="mx-auto mt-3 max-w-md leading-8 text-ink-soft">
           أُضيفت مشاركتك إلى معرض «إبداعات معلماتنا» وظهرت الآن على شاشة الورشة. فكرتك اليوم قد تكون إلهامًا لزميلة غدًا.
         </p>
@@ -187,7 +197,7 @@ export function SubmitForm({ initialTrack }: { initialTrack?: TrackId }) {
       {/* المسار */}
       <fieldset className="card p-5 sm:p-7">
         <legend className="sr-only">المسار التدريبي</legend>
-        <p className="label">المسار التدريبي <span className="text-peach-500">*</span></p>
+        <p className="label">المسار التدريبي <span className="text-peach-700" aria-hidden>*</span></p>
         <div className="grid gap-3 sm:grid-cols-2">
           {TRACK_LIST.map((t) => {
             const active = track === t.id;
@@ -212,11 +222,11 @@ export function SubmitForm({ initialTrack }: { initialTrack?: TrackId }) {
       <div className="card space-y-5 p-5 sm:p-7">
         <div className="grid gap-5 sm:grid-cols-2">
           <div>
-            <label htmlFor="teacher_name" className="label">اسم المعلمة <span className="text-peach-500">*</span></label>
+            <label htmlFor="teacher_name" className="label">اسم المعلمة <span className="text-peach-700" aria-hidden>*</span></label>
             <input id="teacher_name" name="teacher_name" required maxLength={80} autoComplete="name" value={name} onChange={(e) => setName(e.target.value)} className="field" placeholder="مثال: نورة العتيبي" />
           </div>
           <div>
-            <label htmlFor="title" className="label">عنوان المشاركة <span className="text-peach-500">*</span></label>
+            <label htmlFor="title" className="label">عنوان المشاركة <span className="text-peach-700" aria-hidden>*</span></label>
             <input id="title" name="title" required maxLength={140} className="field" placeholder="مثال: مسابقة Blooket لمراجعة أنواع البيانات" />
           </div>
           <div>
@@ -283,7 +293,7 @@ export function SubmitForm({ initialTrack }: { initialTrack?: TrackId }) {
               <span className="text-xs text-ink-mute">أو التقطي صورة من الجوال مباشرة</span>
             </label>
           )}
-          {fileError && <p className="mt-2 text-sm text-peach-500" role="alert">{fileError}</p>}
+          {fileError && <p className="mt-2 text-sm text-peach-700" role="alert">{fileError}</p>}
           {files.length > 0 && (
             <ul className="mt-3 grid gap-2">
               {files.map((f) => (
@@ -300,7 +310,7 @@ export function SubmitForm({ initialTrack }: { initialTrack?: TrackId }) {
                     <span className="block truncate text-sm font-semibold" dir="auto">{f.file.name}</span>
                     <span className="text-xs text-ink-mute">{formatBytes(f.file.size)}</span>
                   </span>
-                  <button type="button" disabled={sending} onClick={() => setFiles(files.filter((x) => x.id !== f.id))} className="btn-ghost !min-h-[40px] !px-3" aria-label={`إزالة ${f.file.name}`}>
+                  <button type="button" disabled={sending} onClick={() => setFiles(files.filter((x) => x.id !== f.id))} className="btn-ghost !min-w-[44px] !px-3" aria-label={`إزالة ${f.file.name}`}>
                     <Trash2 className="h-4 w-4" />
                   </button>
                 </li>
@@ -316,11 +326,11 @@ export function SubmitForm({ initialTrack }: { initialTrack?: TrackId }) {
       </div>
 
       {error && (
-        <div className="rounded-2xl border border-peach-200 bg-peach-50 px-4 py-3 text-sm leading-7 text-ink" role="alert">{error}</div>
+        <div ref={errorRef} className="rounded-2xl border border-peach-200 bg-peach-50 px-4 py-3 text-sm leading-7 text-ink" role="alert">{error}</div>
       )}
 
       <div className="sticky bottom-3 z-10 sm:static">
-        <button type="submit" disabled={sending} className="btn-primary w-full !min-h-[54px] !text-base shadow-lift sm:shadow-none">
+        <button type="submit" disabled={sending} aria-busy={sending} className="btn-primary w-full !min-h-[54px] !text-base shadow-lift sm:shadow-none">
           {sending ? (
             <>
               <Loader2 className="h-5 w-5 animate-spin" /> {phase.step}

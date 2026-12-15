@@ -10,7 +10,7 @@ export function ClosingStats() {
   if (error && !stats) return <Notice tone="setup" title="تعذر تحميل الأرقام">{error}</Notice>;
   const tiles = [
     { label: "مشاركة فعلية", value: stats?.total, tone: "text-ink" },
-    { label: "معلمة مشاركة", value: stats?.teachers, tone: "text-peach-500" },
+    { label: "معلمة مشاركة", value: stats?.teachers, tone: "text-peach-700" },
     { label: TRACKS.interactive.title, value: stats?.byTrack.interactive, tone: "text-sage-600", href: "/gallery?track=interactive" },
     { label: TRACKS.assessment.title, value: stats?.byTrack.assessment, tone: "text-petrol-600", href: "/gallery?track=assessment" },
   ];

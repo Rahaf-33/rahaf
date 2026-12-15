@@ -5,7 +5,7 @@ export function LiveIndicator({ status }: { status: LiveStatus }) {
   const map = {
     live: { dot: "bg-sage-500", text: "تحديث مباشر", ping: true },
     polling: { dot: "bg-petrol-400", text: "يتحدث تلقائيًا", ping: false },
-    error: { dot: "bg-peach-500", text: "تعذر الاتصال — نعيد المحاولة", ping: false },
+    error: { dot: "bg-peach-600", text: "تعذر الاتصال — نعيد المحاولة", ping: false },
   } as const;
   const m = map[status];
   return (

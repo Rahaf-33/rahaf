@@ -6,10 +6,10 @@ export default {
     extend: {
       colors: {
         ivory: { DEFAULT: "#FBF8F3", deep: "#F4EFE6" },
-        ink: { DEFAULT: "#2F3437", soft: "#5B6266", mute: "#8A9094" },
-        sage: { 50: "#F1F5F1", 100: "#E2EBE2", 200: "#C9D8C9", 400: "#93AE95", 500: "#7A9A7E", 600: "#5F7F64", 700: "#4A654F" },
+        ink: { DEFAULT: "#2F3437", soft: "#5B6266", mute: "#62686C" },
+        sage: { 50: "#F1F5F1", 100: "#E2EBE2", 200: "#C9D8C9", 400: "#93AE95", 500: "#7A9A7E", 600: "#56785B", 700: "#4A654F" },
         petrol: { 50: "#EEF4F5", 100: "#DCE9EB", 200: "#B9D2D6", 400: "#6F9AA2", 500: "#4F7F89", 600: "#3D6770", 700: "#2F525A" },
-        peach: { 50: "#FCF3EF", 100: "#F8E4DB", 200: "#F1CDBE", 400: "#E2A58E", 500: "#D98C73" },
+        peach: { 50: "#FCF3EF", 100: "#F8E4DB", 200: "#F1CDBE", 400: "#E2A58E", 500: "#D98C73", 600: "#C27660", 700: "#924F3B" },
       },
       fontFamily: {
         sans: ['"IBM Plex Sans Arabic"', "Tajawal", "system-ui", "sans-serif"],

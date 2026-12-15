@@ -76,7 +76,7 @@ export default function Home() {
             { icon: UploadCloud, title: "شاركي زميلاتك", text: "ارفعي عملك من جوالك ليظهر مباشرة على شاشة الورشة." },
           ].map((s, i) => (
             <li key={s.title} className="card flex items-start gap-4 p-6">
-              <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-peach-50 text-peach-500">
+              <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-peach-50 text-peach-700">
                 <s.icon className="h-5 w-5" aria-hidden />
               </span>
               <div>

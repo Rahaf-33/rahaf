@@ -75,7 +75,7 @@ export function AdminPanel() {
           <label htmlFor="pw" className="label">كلمة مرور الإدارة</label>
           <input id="pw" type="password" autoComplete="current-password" value={password} onChange={(e) => setPassword(e.target.value)} className="field" required />
         </div>
-        {error && <p className="text-sm text-peach-500" role="alert">{error}</p>}
+        {error && <p className="text-sm text-peach-700" role="alert">{error}</p>}
         <button className="btn-primary w-full">دخول</button>
       </form>
     );
@@ -87,8 +87,8 @@ export function AdminPanel() {
           {items.length} مشاركة · {items.filter((i) => i.hidden).length} مخفية
         </p>
         <div className="flex gap-2">
-          <button onClick={load} className="btn-soft !min-h-[40px] !text-sm"><RefreshCw className="h-4 w-4" /> تحديث</button>
-          <button onClick={logout} className="btn-ghost !min-h-[40px] !text-sm"><LogOut className="h-4 w-4" /> خروج</button>
+          <button onClick={load} className="btn-soft !text-sm"><RefreshCw className="h-4 w-4" /> تحديث</button>
+          <button onClick={logout} className="btn-ghost !text-sm"><LogOut className="h-4 w-4" /> خروج</button>
         </div>
       </div>
       {error && <p className="rounded-2xl bg-peach-50 p-3 text-sm text-ink" role="alert">{error}</p>}
@@ -111,11 +111,11 @@ export function AdminPanel() {
               <p className="text-sm text-ink-soft">أ. {s.teacher_name}</p>
             </div>
             <div className="flex gap-2">
-              <button disabled={busyId === s.id} onClick={() => setHidden(s, !s.hidden)} className="btn-soft !min-h-[40px] !text-sm">
+              <button disabled={busyId === s.id} onClick={() => setHidden(s, !s.hidden)} className="btn-soft !text-sm">
                 {busyId === s.id ? <Loader2 className="h-4 w-4 animate-spin" /> : s.hidden ? <Eye className="h-4 w-4" /> : <EyeOff className="h-4 w-4" />}
                 {s.hidden ? "إظهار" : "إخفاء"}
               </button>
-              <button disabled={busyId === s.id} onClick={() => remove(s)} className="btn-ghost !min-h-[40px] !text-sm text-peach-500 hover:!text-peach-500" aria-label={`حذف ${s.title}`}>
+              <button disabled={busyId === s.id} onClick={() => remove(s)} className="btn-ghost !text-sm text-peach-700 hover:!text-peach-700" aria-label={`حذف ${s.title}`}>
                 <Trash2 className="h-4 w-4" /> حذف
               </button>
             </div>

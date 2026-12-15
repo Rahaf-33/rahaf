@@ -7,7 +7,7 @@ export const metadata: Metadata = { title: "التقويم من أجل التع�
 const CONCEPTS = [
   { term: "القياس", def: "جمع معلومات أو بيانات عن أداء الطالبة.", eg: "حصلت الطالبة على 7 من 10 في نشاط البرمجة.", tone: "bg-sage-100 text-sage-700" },
   { term: "التقييم", def: "إصدار حكم على مستوى الأداء وفق معيار.", eg: "أداؤها «متمكنة» في استخدام الشروط، و«نامية» في التكرار.", tone: "bg-petrol-100 text-petrol-700" },
-  { term: "التقويم", def: "استخدام نتائج القياس والتقييم لاتخاذ قرار يحسن التعلم والتدريس.", eg: "سأعيد شرح الحلقات بمثال مرئي وأعطيها تمرينًا موجّهًا.", tone: "bg-peach-100 text-peach-500" },
+  { term: "التقويم", def: "استخدام نتائج القياس والتقييم لاتخاذ قرار يحسن التعلم والتدريس.", eg: "سأعيد شرح الحلقات بمثال مرئي وأعطيها تمرينًا موجّهًا.", tone: "bg-peach-100 text-peach-700" },
 ];
 
 const TYPES = [
@@ -127,7 +127,7 @@ for i in range(1, 5):
           </div>
           <div>
             <div className="mb-5 flex items-center gap-3">
-              <span className="chip bg-peach-100 text-peach-500">مثال 2</span>
+              <span className="chip bg-peach-100 text-peach-700">مثال 2</span>
               <h3 className="font-display text-xl font-bold">درس تصميم واجهات المستخدم</h3>
             </div>
             <div className="card mb-5 overflow-hidden">

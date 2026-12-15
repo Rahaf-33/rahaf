@@ -14,7 +14,7 @@ export default async function SubmitPage({ searchParams }: { searchParams: Promi
           <p className="eyebrow">مساحة المشاركة</p>
           <h1 className="mt-2 font-display text-3xl font-extrabold sm:text-4xl">أضيفي بصمتك</h1>
           <p className="mx-auto mt-3 max-w-lg leading-8 text-ink-soft">
-            شاركي تطبيقك مع زميلاتك. الحقول المعلّمة بـ <span className="text-peach-500">*</span> فقط إلزامية، والباقي يثري مشاركتك.
+            شاركي تطبيقك مع زميلاتك. الحقول المعلّمة بـ <span className="text-peach-700">*</span> فقط إلزامية، والباقي يثري مشاركتك.
           </p>
         </div>
         <SubmitForm initialTrack={isTrackId(track) ? track : undefined} />

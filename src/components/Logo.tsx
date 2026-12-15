@@ -14,7 +14,7 @@ export function Mark({ className = "h-9 w-9" }: { className?: string }) {
 
 export function Logo({ size = "md" }: { size?: "md" | "lg" }) {
   return (
-    <Link href="/" className="group inline-flex items-center gap-2.5" aria-label="بصمة رقمية — الرئيسية">
+    <Link href="/" className="group inline-flex min-h-[44px] items-center gap-2.5" aria-label="بصمة رقمية — الرئيسية">
       <Mark className={size === "lg" ? "h-12 w-12" : "h-9 w-9"} />
       <span className="leading-none">
         <span className={`block whitespace-nowrap font-display font-extrabold text-ink ${size === "lg" ? "text-2xl" : "text-[19px]"}`}>
