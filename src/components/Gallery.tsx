@@ -45,14 +45,14 @@ export function Gallery({ initialTrack = "all", compact = false, limit }: { init
     <div className="space-y-6">
       {!compact && (
         <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
-          <div className="-mx-4 flex gap-2 overflow-x-auto px-4 pb-1 md:mx-0 md:px-0" role="tablist" aria-label="تصفية حسب المسار">
+          <div className="-mx-4 flex gap-2 overflow-x-auto px-4 pb-1 md:mx-0 md:px-0" role="group" aria-label="تصفية حسب المسار">
             {tabs.map((t) => (
               <button
                 key={t.id}
-                role="tab"
-                aria-selected={filter === t.id}
+                type="button"
+                aria-pressed={filter === t.id}
                 onClick={() => setFilter(t.id)}
-                className={`whitespace-nowrap rounded-full px-4 py-2 text-sm font-semibold transition ${
+                className={`min-h-[44px] whitespace-nowrap rounded-full px-4 py-2 text-sm font-semibold transition ${
                   filter === t.id ? "bg-ink text-white" : "bg-white text-ink-soft shadow-soft hover:text-ink"
                 }`}
               >
@@ -66,8 +66,8 @@ export function Gallery({ initialTrack = "all", compact = false, limit }: { init
           <div className="flex items-center gap-3">
             <label className="relative block flex-1 md:w-64 md:flex-none">
               <span className="sr-only">بحث</span>
-              <Search className="pointer-events-none absolute right-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-ink-mute" />
-              <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="ابحثي باسم معلمة أو أداة…" className="field !rounded-full !py-2.5 !pr-10 !text-sm" />
+              <Search className="pointer-events-none absolute right-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-ink-mute" aria-hidden />
+              <input type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder="ابحثي باسم معلمة أو أداة…" className="field min-h-[44px] !rounded-full !py-2.5 !pr-10 !text-sm" />
             </label>
             <LiveIndicator status={status} />
           </div>
@@ -82,7 +82,7 @@ export function Gallery({ initialTrack = "all", compact = false, limit }: { init
       {status === "error" && items.length === 0 && <Notice title="تعذر تحميل المشاركات">{error}</Notice>}
 
       {status === "loading" && (
-        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3" role="status" aria-label="جارٍ تحميل المشاركات">
           {Array.from({ length: compact ? 3 : 6 }).map((_, i) => (
             <div key={i} className="card h-80 animate-pulse bg-white/60" />
           ))}

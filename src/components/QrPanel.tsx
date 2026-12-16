@@ -87,7 +87,7 @@ export function QrPanel() {
       <div className="space-y-6">
         {local && (
           <div className="flex gap-3 rounded-3xl border border-peach-200 bg-peach-50 p-5 text-sm leading-7" role="alert">
-            <AlertTriangle className="mt-0.5 h-5 w-5 shrink-0 text-peach-500" />
+            <AlertTriangle className="mt-0.5 h-5 w-5 shrink-0 text-peach-700" />
             <p>
               هذا رابط محلي ({new URL(siteUrl).host}) لن يعمل على جوالات المعلمات. افتحي هذه الصفحة من رابط النشر العام (مثل Vercel)،
               أو اضبطي المتغير <code dir="ltr">NEXT_PUBLIC_SITE_URL</code> على الرابط المنشور.

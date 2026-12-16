@@ -38,7 +38,7 @@ function Media({ s, file }: { s: Submission; file: SubmissionFile | "link" | nul
       return (
         <div className="relative h-full w-full">
           <iframe src={`${file.url}#view=FitH`} title={file.name} className="h-full w-full rounded-2xl bg-white" />
-          <a href={file.url} target="_blank" rel="noopener noreferrer" className="btn-soft absolute bottom-3 left-3 !min-h-[40px] !text-sm shadow-soft">
+          <a href={file.url} target="_blank" rel="noopener noreferrer" className="btn-soft absolute bottom-3 left-3 !text-sm shadow-soft">
             <ExternalLink className="h-4 w-4" /> فتح الملف
           </a>
         </div>
@@ -188,11 +188,11 @@ export function Presenter({ initialTrack = "all", initialId }: { initialTrack?: 
             <option value="oldest">بترتيب الوصول</option>
             <option value="newest">الأحدث أولًا</option>
           </select>
-          <button onClick={() => setShowQr(true)} className="btn-soft !min-h-[40px] !px-3" title="رمز QR (Q)" aria-label="عرض رمز QR"><QrCode className="h-5 w-5" /></button>
-          <button onClick={toggleFs} className="btn-soft !min-h-[40px] !px-3" title="ملء الشاشة (F)" aria-label={fullscreen ? "الخروج من ملء الشاشة" : "ملء الشاشة"}>
+          <button type="button" onClick={() => setShowQr(true)} className="btn-soft !min-w-[44px] !px-3" title="رمز QR (Q)" aria-label="عرض رمز QR"><QrCode className="h-5 w-5" /></button>
+          <button type="button" onClick={toggleFs} className="btn-soft !min-w-[44px] !px-3" title="ملء الشاشة (F)" aria-label={fullscreen ? "الخروج من ملء الشاشة" : "ملء الشاشة"}>
             {fullscreen ? <Shrink className="h-5 w-5" /> : <Expand className="h-5 w-5" />}
           </button>
-          {!fullscreen && <Link href="/gallery" className="btn-ghost !min-h-[40px] !px-3" aria-label="إغلاق وضع العرض"><X className="h-5 w-5" /></Link>}
+          {!fullscreen && <Link href="/gallery" className="btn-ghost !min-w-[44px] !px-3" aria-label="إغلاق وضع العرض"><X className="h-5 w-5" /></Link>}
         </div>
       </header>
 
@@ -220,8 +220,10 @@ export function Presenter({ initialTrack = "all", initialId }: { initialTrack?: 
                   {mediaList.map((m, i) => (
                     <button
                       key={i}
+                      type="button"
+                      aria-pressed={i === mediaIdx}
                       onClick={() => setMediaIdx(i)}
-                      className={`flex items-center gap-1.5 rounded-full px-3 py-1.5 text-sm font-medium ${i === mediaIdx ? "bg-ink text-white" : "bg-ivory-deep text-ink-soft"}`}
+                      className={`flex min-h-[44px] items-center gap-1.5 rounded-full px-4 py-1.5 text-sm font-medium ${i === mediaIdx ? "bg-ink text-white" : "bg-ivory-deep text-ink-soft"}`}
                     >
                       {m === "link" ? <ExternalLink className="h-4 w-4" /> : <FileIcon type={m.type} className="h-4 w-4" />}
                       {m === "link" ? "الرابط" : fileKind(m.type) === "image" ? `صورة ${i + 1}` : "ملف"}
@@ -262,7 +264,7 @@ export function Presenter({ initialTrack = "all", initialId }: { initialTrack?: 
       {/* التنقل */}
       {list.length > 0 && (
         <footer className="flex items-center justify-between gap-4 px-5 pb-4 lg:px-8">
-          <button onClick={() => go(-1)} disabled={index === 0} className="btn-soft !min-h-[52px] !px-6 !text-base">
+          <button type="button" onClick={() => go(-1)} disabled={index === 0} className="btn-soft !min-h-[52px] !px-6 !text-base">
             <ChevronRight className="h-5 w-5" /> السابقة
           </button>
           <div className="hidden min-w-0 flex-1 justify-center gap-1.5 overflow-hidden sm:flex" aria-hidden>
@@ -276,7 +278,7 @@ export function Presenter({ initialTrack = "all", initialId }: { initialTrack?: 
                 />
               ))}
           </div>
-          <button onClick={() => go(1)} disabled={index >= list.length - 1} className="btn-primary !min-h-[52px] !px-6 !text-base">
+          <button type="button" onClick={() => go(1)} disabled={index >= list.length - 1} className="btn-primary !min-h-[52px] !px-6 !text-base">
             التالية <ChevronLeft className="h-5 w-5" />
           </button>
         </footer>
@@ -295,7 +297,7 @@ export function Presenter({ initialTrack = "all", initialId }: { initialTrack?: 
               setMediaIdx(0);
               setToast(null);
             }}
-            className="rounded-full bg-white px-4 py-1.5 text-sm font-semibold text-ink"
+            className="min-h-[44px] rounded-full bg-white px-5 text-sm font-semibold text-ink"
           >
             اعرضيها
           </button>
@@ -305,12 +307,12 @@ export function Presenter({ initialTrack = "all", initialId }: { initialTrack?: 
 
       {/* طبقة QR */}
       {showQr && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-ink/40 p-6 backdrop-blur-sm" onClick={() => setShowQr(false)}>
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-ink/40 p-6 backdrop-blur-sm" onClick={() => setShowQr(false)} role="dialog" aria-modal="true" aria-label="رمز QR للمنصة">
           <div className="card flex flex-col items-center gap-4 p-10 text-center" onClick={(e) => e.stopPropagation()}>
             <QrImage value={siteUrl} size={340} />
             <p className="font-display text-2xl font-extrabold">شاركي بصمتك</p>
             <p className="text-lg font-semibold text-petrol-600" dir="ltr">{siteUrl.replace(/^https?:\/\//, "")}</p>
-            <button onClick={() => setShowQr(false)} className="btn-soft">إغلاق</button>
+            <button type="button" autoFocus onClick={() => setShowQr(false)} className="btn-soft">إغلاق</button>
           </div>
         </div>
       )}

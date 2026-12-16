@@ -114,8 +114,8 @@ export default async function SubmissionPage({ params }: { params: Promise<{ id:
                     <span className="text-sm text-ink-mute">{formatBytes(f.size)}</span>
                   </span>
                   <div className="flex gap-2">
-                    <a href={viewUrl} target="_blank" rel="noopener noreferrer" className="btn-soft !min-h-[40px] !text-sm">عرض</a>
-                    <a href={f.url} download={f.name} className="btn-ghost !min-h-[40px] !text-sm" aria-label={`تحميل ${f.name}`}><Download className="h-4 w-4" /></a>
+                    <a href={viewUrl} target="_blank" rel="noopener noreferrer" className="btn-soft !text-sm">عرض</a>
+                    <a href={f.url} download={f.name} className="btn-ghost !min-w-[44px] !text-sm" aria-label={`تحميل ${f.name}`}><Download className="h-4 w-4" /></a>
                   </div>
                 </div>
               );

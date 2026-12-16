@@ -17,6 +17,12 @@ export function SiteHeader() {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
   useEffect(() => setOpen(false), [pathname]);
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [open]);
 
   const isActive = (href: string) => (href === "/" ? pathname === "/" : pathname.startsWith(href));
 
@@ -29,7 +35,8 @@ export function SiteHeader() {
             <Link
               key={n.href}
               href={n.href}
-              className={`rounded-full px-3.5 py-2 text-[14px] font-medium transition ${
+              aria-current={isActive(n.href) ? "page" : undefined}
+              className={`rounded-full px-3.5 py-2.5 text-[14px] font-medium transition ${
                 isActive(n.href) ? "bg-sage-100 text-sage-700" : "text-ink-soft hover:bg-ink/[0.04] hover:text-ink"
               }`}
             >
@@ -38,15 +45,16 @@ export function SiteHeader() {
           ))}
         </nav>
         <div className="flex items-center gap-2">
-          <Link href="/submit" className="btn-primary !min-h-[40px] !px-4 !text-sm">
+          <Link href="/submit" className="btn-primary !px-4 !text-sm">
             <Plus className="h-4 w-4" aria-hidden />
             <span className="whitespace-nowrap"><span className="hidden sm:inline">أضيفي </span>مشاركتك</span>
           </Link>
           <button
             type="button"
-            className="btn-ghost !min-h-[40px] !px-2.5 lg:hidden"
+            className="btn-ghost !min-w-[44px] !px-2.5 lg:hidden"
             onClick={() => setOpen((v) => !v)}
             aria-expanded={open}
+            aria-controls="mobile-nav"
             aria-label={open ? "إغلاق القائمة" : "فتح القائمة"}
           >
             {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
@@ -54,12 +62,13 @@ export function SiteHeader() {
         </div>
       </div>
       {open && (
-        <nav className="border-t border-ink/[0.05] bg-ivory lg:hidden" aria-label="التنقل">
+        <nav id="mobile-nav" className="border-t border-ink/[0.05] bg-ivory lg:hidden" aria-label="التنقل">
           <div className="container-page grid gap-1 py-3">
             {NAV.map((n) => (
               <Link
                 key={n.href}
                 href={n.href}
+                aria-current={isActive(n.href) ? "page" : undefined}
                 className={`rounded-2xl px-4 py-3 text-base font-medium ${
                   isActive(n.href) ? "bg-sage-100 text-sage-700" : "text-ink-soft"
                 }`}

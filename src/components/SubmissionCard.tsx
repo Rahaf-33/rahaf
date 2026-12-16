@@ -31,7 +31,7 @@ export function SubmissionCard({ s, fresh = false }: { s: Submission; fresh?: bo
             {s.tool_or_strategy && <span className="max-w-[80%] truncate text-sm font-semibold opacity-80">{s.tool_or_strategy}</span>}
           </div>
         )}
-        {fresh && <span className="chip absolute right-3 top-3 bg-peach-500 text-white shadow-soft">جديد</span>}
+        {fresh && <span className="chip absolute right-3 top-3 bg-peach-700 text-white shadow-soft">جديد</span>}
       </Link>
       <div className="flex flex-1 flex-col gap-3 p-5">
         <div className="flex items-center justify-between gap-2">
@@ -48,7 +48,7 @@ export function SubmissionCard({ s, fresh = false }: { s: Submission; fresh?: bo
             )}
             {s.external_url && <span className="inline-flex items-center gap-1"><Link2 className="h-3.5 w-3.5" />رابط</span>}
           </div>
-          <Link href={`/gallery/${s.id}`} className="btn-soft !min-h-[38px] !px-4 !text-sm">
+          <Link href={`/gallery/${s.id}`} className="btn-soft !px-4 !text-sm">
             مشاهدة التطبيق
             <ArrowLeft className="h-4 w-4" aria-hidden />
           </Link>

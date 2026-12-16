@@ -53,7 +53,7 @@ export function Section({ id, num, title, lead, children }: { id: string; num: n
 }
 
 export function ToolCard({ name, use, when, url, tone }: { name: string; use: string; when: string; url: string; tone: "sage" | "petrol" | "peach" }) {
-  const bg = tone === "sage" ? "bg-sage-100 text-sage-700" : tone === "petrol" ? "bg-petrol-100 text-petrol-700" : "bg-peach-100 text-peach-500";
+  const bg = tone === "sage" ? "bg-sage-100 text-sage-700" : tone === "petrol" ? "bg-petrol-100 text-petrol-700" : "bg-peach-100 text-peach-700";
   return (
     <div className="card flex flex-col p-5">
       <div className="flex items-center gap-3">
@@ -88,7 +88,7 @@ export function StepFlow({ steps, tone }: { steps: { title: string; text: string
           <div className="card mb-1 flex-1 p-5">
             <div className="flex flex-wrap items-center gap-2">
               <h3 className="font-display text-lg font-bold">{s.title}</h3>
-              {s.tag && <span className="chip bg-peach-50 text-peach-500" dir="auto">{s.tag}</span>}
+              {s.tag && <span className="chip bg-peach-50 text-peach-700" dir="auto">{s.tag}</span>}
             </div>
             <p className="mt-2 text-sm leading-7 text-ink-soft">{s.text}</p>
           </div>
@@ -105,7 +105,7 @@ export function ApplySpace({ track, instructions, hints }: { track: TrackId; ins
       <div className="grid gap-8 p-6 sm:p-10 lg:grid-cols-[1.4fr_1fr] lg:items-center">
         <div>
           <span className="inline-flex items-center gap-2 font-display font-bold text-ink-soft">
-            <PenLine className="h-5 w-5 text-peach-500" /> مهمة التطبيق
+            <PenLine className="h-5 w-5 text-peach-700" /> مهمة التطبيق
           </span>
           <p className="mt-4 font-display text-xl font-bold leading-10 text-ink sm:text-2xl sm:leading-[3rem]">«{instructions}»</p>
           <ul className="mt-6 grid gap-2 text-sm leading-7 text-ink-soft">
